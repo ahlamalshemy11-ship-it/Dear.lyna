@@ -6,7 +6,7 @@
   <title>Dear Lyna, Happy Birthday</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&family=Pinyon+Script&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy-deep: #0c132d; --navy-mid: #16234a; --navy-glow: #223468;
@@ -109,7 +109,7 @@
     .no-stage.visible { display: flex; }
     .no-caption { font-family: "Caveat", cursive; font-weight: 700; font-size: 30px; color: var(--gold); }
 
-    #space { overflow: hidden; }
+    #space { overflow-x:hidden; overflow-y:auto; justify-content:flex-start; }
     .space-title { font-family: "Cinzel Decorative", Georgia, serif; font-weight: 700; font-size: clamp(22px, 4vw, 36px); color: var(--cream); text-align: center; text-shadow: var(--glow-title); margin-bottom: 6px; z-index: 2; }
     .memory-hint { font-family: "Caveat", cursive; font-weight: 500; font-size: 24px; color: var(--periwinkle); margin-bottom: 18px; text-align: center; z-index: 2; }
 
@@ -120,7 +120,7 @@
     }
     .polaroid:hover { transform: rotate(-1deg) scale(1.03); }
     .polaroid-window { width: 100%; height: 224px; background: #0c132d; overflow: hidden; border-radius: 3px; position: relative; display: flex; align-items: center; justify-content: center; }
-    .polaroid-window img { width: 100%; height: 100%; display: block; }
+    .polaroid-window img { width: 100%; height: 100%; display: block; }.image-failure{padding:18px;color:#ffe89c;font:14px "Caveat",cursive;overflow-wrap:anywhere;}
     .polaroid-window img.frame-moon { object-fit: cover; object-position: 60% 52%; transform: scale(1.22); }
     .polaroid-window img.frame-note { object-fit: contain; background: #fff; }
     .polaroid-window img.frame-collage { object-fit: cover; object-position: center; }
@@ -242,6 +242,69 @@
     .stamp-frame { background: linear-gradient(155deg, rgba(243,198,212,.25), rgba(158,197,255,.25)); padding: 14px; border-radius: 18px; border: 5px dotted var(--gold); width: min(325px, 90vw); height: 540px; box-shadow: 0 18px 46px rgba(0,0,0,.52), 0 0 30px rgba(255,232,156,.2); overflow: hidden; }
     .stamp-frame iframe { width: 100%; height: 100%; border: 0; border-radius: 10px; background: #0c132d; }
 
+
+    /* ── illustrated celestial storybook skin ── */
+    body { background:
+      radial-gradient(ellipse at 12% 18%,rgba(107,83,151,.62),transparent 36%),
+      radial-gradient(ellipse at 82% 22%,rgba(167,112,137,.32),transparent 32%),
+      radial-gradient(ellipse at 58% 78%,rgba(64,91,151,.55),transparent 42%),
+      radial-gradient(ellipse at 45% 45%,#20274c 0%,#111832 48%,#090d20 100%); }
+    body::before, body::after { content:"";position:fixed;inset:-18%;pointer-events:none;z-index:0;mix-blend-mode:screen;filter:blur(34px);opacity:.45; }
+    body::before { background:radial-gradient(ellipse at 20% 30%,rgba(165,153,220,.38),transparent 26%),radial-gradient(ellipse at 74% 66%,rgba(204,139,160,.25),transparent 28%),radial-gradient(ellipse at 50% 12%,rgba(224,195,142,.17),transparent 22%);animation:nebulaDrift 34s ease-in-out infinite alternate; }
+    body::after { background:radial-gradient(ellipse at 70% 22%,rgba(106,151,207,.23),transparent 25%),radial-gradient(ellipse at 28% 80%,rgba(157,122,185,.24),transparent 30%);animation:nebulaDrift 48s ease-in-out infinite alternate-reverse; }
+    @keyframes nebulaDrift { to { transform:translate3d(4%,-3%,0) rotate(7deg) scale(1.12); } }
+    .stars-layer { opacity:.9;background-size:100% 100%; }
+    .screen::before { content:"";position:absolute;inset:22px 12px;pointer-events:none;opacity:.34;border:1px solid rgba(231,211,169,.18);border-radius:48% 48% 24px 24px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%); }
+    .screen::after { content:"✧  ☾  ✧";position:absolute;top:78px;right:24px;color:rgba(255,232,186,.36);font:20px "Pinyon Script",serif;letter-spacing:16px;pointer-events:none; }
+    .cover-card,.luna-card,.stage,.shelf-panel,.parchment { box-shadow:0 0 0 1px rgba(255,232,156,.12),0 0 55px rgba(158,167,231,.18),0 25px 70px rgba(0,0,0,.45); }
+    .portal-sanctum { width:min(820px,100%);padding:17px 15px 20px;margin:0 auto 22px;position:relative;border:1px solid rgba(225,205,158,.28);border-radius:46% 46% 22px 22px / 18% 18% 22px 22px;background:linear-gradient(180deg,rgba(23,28,59,.46),rgba(12,17,39,.2));box-shadow:inset 0 0 35px rgba(191,176,226,.09),0 0 40px rgba(121,139,204,.1); }
+    .portal-sanctum::before { content:"";position:absolute;inset:8px;border:1px solid rgba(255,232,156,.2);border-radius:inherit;pointer-events:none; }
+    .sanctum-heading,.gallery-title { text-align:center;color:#f6dfad;font:12px "Cinzel Decorative",serif;letter-spacing:.18em;text-shadow:0 0 12px rgba(255,224,166,.4); }
+    .sanctum-heading i { display:block;margin-top:6px;color:#c7c8e8;font:italic 18px "Cormorant Garamond",serif;letter-spacing:.04em; }
+    .portal-grid { display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px auto 0;max-width:720px; }
+    .portal-medallion { width:116px;min-height:132px;border:1px solid rgba(235,218,180,.55);border-radius:58px 58px 18px 18px;padding:12px 8px 10px;color:#f8f0e5;cursor:pointer;background:radial-gradient(ellipse at 50% 20%,rgba(183,174,225,.3),rgba(18,25,55,.86) 70%);box-shadow:inset 0 0 0 4px rgba(255,255,255,.035),0 8px 24px rgba(0,0,0,.28),0 0 18px rgba(174,170,229,.13);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;animation:medallionFloat 5s ease-in-out infinite; }
+    .portal-medallion:nth-child(2){animation-delay:-1s}.portal-medallion:nth-child(3){animation-delay:-2s}.portal-medallion:nth-child(4){animation-delay:-3s}.portal-medallion:nth-child(5){animation-delay:-4s}
+    @keyframes medallionFloat { 50%{transform:translateY(-5px)} }
+    .portal-medallion:hover { border-color:#ffe89c;box-shadow:0 0 26px rgba(255,220,157,.25),inset 0 0 20px rgba(201,216,255,.14);transform:translateY(-5px) scale(1.035); }
+    .portal-art { display:grid;place-items:center;width:45px;height:45px;border:1px solid rgba(255,232,156,.5);border-radius:50%;font:30px "Cormorant Garamond",serif;color:#ffe5a4;text-shadow:0 0 16px #f7dca3;background:radial-gradient(circle,rgba(255,232,156,.18),transparent 70%); }
+    .portal-medallion b { font:11px "Cinzel Decorative",serif; }.portal-medallion small{font:italic 14px "Cormorant Garamond",serif;color:#c9c9e6}
+    .memory-gallery { width:min(440px,100%);padding:18px 12px 20px;margin:0 auto 20px;text-align:center;border-radius:20px;background:radial-gradient(ellipse at 50% 42%,rgba(171,170,217,.17),rgba(16,23,49,.16) 70%);border:1px solid rgba(201,216,255,.16);box-shadow:inset 0 0 35px rgba(211,207,244,.06); }
+    .memory-gallery .polaroid { margin:16px auto 0; }.gallery-note{margin-top:14px;color:#d4cde4;font:italic 17px "Cormorant Garamond",serif}
+    .charm-row { display:none!important; }
+    .polaroid-foot { font-family:"Caveat",cursive; }
+    .note-modal { background:radial-gradient(ellipse at center,rgba(68,53,91,.58),rgba(4,7,20,.91)); }
+    .parchment { border-radius:4px 12px 5px 10px;background:radial-gradient(ellipse at 20% 10%,#fff9e9,#f4e8d2 60%,#dfcba9);border:1px solid #b18b52;box-shadow:inset 0 0 0 5px rgba(166,126,69,.17),inset 0 0 45px rgba(151,99,43,.16),0 0 50px rgba(255,204,120,.2),0 24px 70px #000; }
+    .parchment::before { content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:multiply; }
+    .parchment h3 { font-family:"UnifrakturMaguntia",serif;font-size:27px;font-weight:400; }
+    .manuscript-kicker { font:10px "Cinzel Decorative",serif;letter-spacing:.17em;color:#9a7546;margin-bottom:12px; }
+    .parchment p.letter-text::first-letter { font-family:"UnifrakturMaguntia",serif;font-size:4.2em;color:#8d283d;text-shadow:1px 1px #e6c77e,0 0 12px rgba(183,133,61,.3); }
+    .letter-signature { font:30px "Pinyon Script",cursive;color:#8d4b52;margin:0 0 16px; }
+    .wax-seal { border:2px solid #d5b36c;box-shadow:inset 0 0 0 3px rgba(255,210,167,.18),0 5px 15px rgba(80,20,30,.4); }
+    .wax-seal.cracked { animation:sealCrack .7s ease forwards; }
+    @keyframes sealCrack { 35%{transform:rotate(-12deg) scale(1.08)}100%{transform:translate(24px,8px) rotate(28deg);opacity:.25} }
+    .vortex { position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:radial-gradient(circle at center,#fff4d6 0,#e4a6c7 3%,#6b4d9b 13%,#11132c 38%,#050713 80%);opacity:0;pointer-events:none; }
+    .vortex.active { opacity:1;pointer-events:all;animation:vortexFade 1.05s ease both; }
+    .vortex::before,.vortex::after { content:"";position:absolute;width:min(125vw,1100px);aspect-ratio:1;border-radius:50%;border:28px solid transparent;border-top-color:#c3a9f4;border-right-color:#6eb8ee;filter:drop-shadow(0 0 25px #9a8bff);animation:whirl .9s linear infinite; }
+    .vortex::after { width:min(90vw,780px);border-width:17px;border-top-color:#f3b4cf;border-left-color:#e8c77d;animation-duration:1.35s; }
+    .vortex-core { width:22px;height:22px;border-radius:50%;background:#fff8df;box-shadow:0 0 22px 14px #eac4f4,0 0 90px 45px #9f8ce8;z-index:1; }
+    @keyframes whirl { to{transform:rotate(360deg) scale(.84)} }@keyframes vortexFade{0%{opacity:0}20%,80%{opacity:1}100%{opacity:0}}
+    .legacy-cake-controls { display:none; }
+    #candlesBottom,#candlesTop { opacity:0; transition:opacity .6s ease; }
+    .ritual-progress { display:flex;align-items:center;justify-content:center;gap:5px;margin:12px 0 16px;color:#7a7194;font:12px "Cinzel Decorative",serif; }
+    .ritual-progress span { display:grid;place-items:center;width:25px;height:25px;border:1px solid #a9a2c6;border-radius:50%;font-size:9px; }.ritual-progress span.active,.ritual-progress span.done{background:#28365f;color:#fff0c8;border-color:#e6c77e}.ritual-progress i{width:13px;height:1px;background:#c1b6d2}
+    .ritual-step { display:none; }.ritual-step.active{display:block;animation:floatIn .35s ease both}
+    .ritual-copy { text-align:center;font:italic 17px "Cormorant Garamond",serif;color:#51486c;margin:8px 0 14px; }
+    .choice-grid { display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 14px; }
+    .ritual-choice { border:1px solid rgba(130,119,164,.45);background:linear-gradient(145deg,#fffaf4,#e8e4f4);color:#40375f;border-radius:12px;padding:9px 7px;font:14px "Cormorant Garamond",serif;cursor:pointer; }
+    .ritual-choice.selected { background:linear-gradient(145deg,#d9dff9,#f4dce6);border-color:#a88b4d;box-shadow:0 0 12px rgba(197,166,100,.3); }
+    .ritual-next { display:block;margin:10px auto 0; }.candle-counter{text-align:center;color:#5a5075;font:18px "Caveat",cursive;margin:8px}
+    #cakeStage { cursor:pointer; }.cake-crumb{position:absolute;color:#ffe89c;pointer-events:none;animation:crumbFly .8s ease-out forwards}@keyframes crumbFly{to{transform:translate(var(--dx),-50px) rotate(150deg);opacity:0}}
+    .bouquet-presets { display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0 12px; }.bouquet-presets button:last-child{grid-column:1/-1}
+    .stamp-frame { border:4px double rgba(255,232,156,.72);border-radius:28px 28px 42px 42px;box-shadow:0 0 0 5px rgba(201,216,255,.1),0 18px 46px rgba(0,0,0,.52),0 0 36px rgba(255,232,156,.22); }
+    .stamp-frame iframe { border-radius:20px; }
+    @media(max-width:720px){.portal-medallion{width:104px;min-height:122px}.portal-grid{gap:8px}.portal-sanctum{padding-inline:8px}.memory-gallery{margin-top:8px}.studio-wrap{gap:14px}.stage{height:350px}.shelf-panel{padding:18px 13px}.choice-grid{gap:6px}}
+    @media(prefers-reduced-motion:reduce){.portal-medallion,.vortex::before,.vortex::after{animation:none!important}}
+
     @media (max-width: 720px) { .studio-wrap { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -251,6 +314,8 @@
 <body>
   <div class="stars-layer" aria-hidden="true"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="vortex" id="vortex" aria-hidden="true"><div class="vortex-core"></div></div>
+  <!-- Keep calm.mp3 beside index.html in the site root. -->
   <audio id="bgMusic" src="calm.mp3" loop preload="auto"></audio>
   <button id="audioToggle" class="audio-toggle" type="button">♪ Sound: Off</button>
 
@@ -290,45 +355,28 @@
   <section id="space" class="screen">
     <div class="rising-moon-arc" aria-hidden="true"></div>
     <h2 class="space-title">Dear Lyna, Happy Birthday</h2>
-    <p class="memory-hint">pieces of us kept in silver light (tap the photo)</p>
-    <div class="polaroid" id="polaroidCard" title="Tap for next memory">
-      <div class="polaroid-window" id="polaroidWindow"></div>
-      <div class="polaroid-foot">
-        <span id="polaroidCaption">moonlight &amp; clouds</span>
-        <span id="polaroidCount">1 / 3</span>
+    <p class="memory-hint">a little universe, folded around you</p>
+    <section class="portal-sanctum" aria-label="Choose a celestial world">
+      <div class="sanctum-heading"><span>✧ THE CELESTIAL PASSAGE ✧</span><i>choose a door, follow its light</i></div>
+      <div class="portal-grid">
+        <button class="portal-medallion letter-door" id="openLetterBtn" type="button"><span class="portal-art">✉</span><b>Letter</b><small>the olden hour</small></button>
+        <button class="portal-medallion moon-door" data-go="luna" type="button"><span class="portal-art">☾</span><b>Why the Moon</b><small>a silver memory</small></button>
+        <button class="portal-medallion cake-door" data-go="cake" type="button"><span class="portal-art">♕</span><b>19 Candles</b><small>a birthday ritual</small></button>
+        <button class="portal-medallion bloom-door" data-go="bouquet" type="button"><span class="portal-art">❀</span><b>Bouquet</b><small>flowers for you</small></button>
+        <button class="portal-medallion song-door" data-go="song" type="button"><span class="portal-art">♫</span><b>Song</b><small>our little echo</small></button>
       </div>
-    </div>
-    <div class="charm-row">
-      <button class="charm-btn" id="openLetterBtn" type="button">
-        <svg viewBox="0 0 36 28" width="24" height="20" aria-hidden="true">
-          <rect x="2" y="3" width="32" height="22" rx="4" fill="#faf3ea" stroke="#9eb4e8" stroke-width="2" />
-          <path d="M3 5 L18 16 L33 5" fill="none" stroke="#c8a96e" stroke-width="2" />
-          <circle cx="18" cy="15" r="3.5" fill="#b85b70" />
-        </svg>
-        Letter
-      </button>
-      <button class="charm-btn" data-go="luna" type="button">
-        <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
-          <path d="M20 5 A11 11 0 1 0 20 27 A8 11 0 1 1 20 5 Z" fill="#ffe89c" stroke="#9ec5ff" stroke-width="1.6" />
-        </svg>
-        Why the Moon
-      </button>
-      <button class="charm-btn" data-go="cake" type="button">
-        <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
-          <rect x="5" y="15" width="22" height="12" rx="3" fill="#c9d8ff" stroke="#5b72a8" stroke-width="1.8" />
-          <line x1="16" y1="8" x2="16" y2="15" stroke="#f3c6d4" stroke-width="2.5" />
-          <circle cx="16" cy="6" r="2.2" fill="#ffe89c" />
-        </svg>
-        19 Candles
-      </button>
-      <button class="charm-btn" data-go="bouquet" type="button">
-        <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
-          <circle cx="16" cy="11" r="6" fill="#f3c6d4" stroke="#b06b82" stroke-width="1.5" />
-          <polygon points="10,16 22,16 18,28 14,28" fill="#faf3ea" stroke="#b58d67" stroke-width="1.6" />
-        </svg>
-        Bouquet
-      </button>
-    </div>
+    </section>
+    <section class="memory-gallery" aria-label="Memory gallery">
+      <div class="gallery-title">✦ A SMALL GALLERY OF US ✦</div>
+      <div class="polaroid" id="polaroidCard" title="Tap for next memory">
+        <div class="polaroid-window" id="polaroidWindow"></div>
+        <div class="polaroid-foot">
+          <span id="polaroidCaption">moonlight &amp; clouds</span>
+          <span id="polaroidCount">1 / 3</span>
+        </div>
+      </div>
+      <p class="gallery-note">three little fragments, kept somewhere between stars</p>
+    </section>
   </section>
 
   <div id="letterModal" class="note-modal" role="dialog" aria-modal="true" aria-label="Birthday letter">
@@ -338,8 +386,8 @@
       <svg class="fili bl" aria-hidden="true"><use href="#fili"/></svg>
       <svg class="fili br" aria-hidden="true"><use href="#fili"/></svg>
       <div class="parchment-inner">
-        <div class="wax-seal" aria-hidden="true">☾</div>
-        <h3>For Lyna, on Her Nineteenth Year</h3>
+        <button class="wax-seal" id="waxSeal" type="button" aria-label="Break the wax seal">☾</button>
+        <p class="manuscript-kicker">✧ THE PRIVATE ARCHIVE OF A FRIENDSHIP ✧</p><h3>For Lyna, on Her Nineteenth Year</h3>
         <p class="letter-text">
           Long before the mapping of constellations, time was observed through the moon cycles. The moon fills with light, then drains into a crescent shape whilst still hanging on for life, to shine and beam in the gloomed sky. Nineteen times, this cycle has passed since the day you were born, and yet you still move with the same calm, silver light. When the nights of this year are full, bright, and beautiful, I wish for you to glisten. When the nights are cold, drained, and hostile, I wish for you to remain shining. Never lose your spark. Never feel like you have to dim your light to fit in a room. Happy birthday, my dear soulmate.
         </p>
@@ -434,7 +482,12 @@
       <div class="shelf-panel glass">
         <div class="awning" aria-hidden="true"></div>
         <h2>Moonlit Bouquet</h2>
-        <p class="shelf-sub">tap stems to add, then drag to arrange</p>
+        <p class="shelf-sub">a gathered little garden, arranged in a natural fan</p>
+        <div class="bouquet-presets">
+          <button class="ritual-choice" id="bouquetRomantic">Garden roses</button>
+          <button class="ritual-choice" id="bouquetMoonlit">Moonlit blues</button>
+          <button class="ritual-choice" id="bouquetWild">Wildflower hush</button>
+        </div>
         <div class="wood-shelf tall" id="bouquetShelf"></div>
         <div class="tweak off" data-stage="bouquetStage">
           <span class="tweak-label">tap a stem to fan it out</span>
@@ -455,7 +508,7 @@
         <div class="stamp-frame">
           <iframe
             id="songFrame"
-            src="https://www.tiktok.com/embed/v2/7516346580711116053"
+            src="https://www.tiktok.com/player/v1/7516346580711116053?controls=1&amp;progress_bar=1&amp;play_button=1&amp;volume_control=1&amp;fullscreen_button=0&amp;timestamp=0&amp;loop=1&amp;music_info=0&amp;description=0&amp;rel=0&amp;native_context_menu=0&amp;closed_caption=0"
             title="The song that reminds me of us"
             allow="autoplay; fullscreen; encrypted-media"
             allowfullscreen>
@@ -510,22 +563,27 @@
     const navButtons = document.querySelectorAll(".nav button");
     let swapTimer = null;
 
+    let navigationLock = false;
     function showScreen(id) {
       const next = document.getElementById(id);
-      currentScreenId = id;
-      navButtons.forEach((b) => b.classList.toggle("current", b.dataset.go === id));
-      syncAudio();
-      clearTimeout(swapTimer);
-      next.classList.remove("leaving");
-      const prev = [...screens].find((s) => s.classList.contains("active") && s !== next);
-      screens.forEach((s) => { if (s !== prev && s !== next) s.classList.remove("active", "leaving"); });
-      if (!prev) { next.classList.add("active"); return; }
-      prev.classList.add("leaving");
-      swapTimer = setTimeout(() => {
-        prev.classList.remove("active", "leaving");
+      if (!next || id === currentScreenId || navigationLock) return;
+      navigationLock = true;
+      const vortex = document.getElementById("vortex");
+      const commit = () => {
+        const prev = [...screens].find((s) => s.classList.contains("active") && s !== next);
+        screens.forEach((s) => s.classList.remove("active", "leaving"));
         next.classList.add("active");
+        currentScreenId = id;
+        navButtons.forEach((b) => b.classList.toggle("current", b.dataset.go === id));
+        syncAudio();
         window.scrollTo(0, 0);
-      }, reduceMotion ? 0 : 220);
+        vortex.classList.remove("active");
+        navigationLock = false;
+      };
+      if (reduceMotion) { commit(); return; }
+      vortex.classList.add("active");
+      clearTimeout(swapTimer);
+      swapTimer = setTimeout(commit, 850);
     }
 
     document.querySelectorAll("[data-go]").forEach((btn) => {
@@ -537,37 +595,40 @@
 
     /* ---------- cover "No" sequence ---------- */
     const bearSvg = `
-      <svg viewBox="0 0 120 105" width="108" aria-label="Side-eye teddy bear">
-        <circle cx="32" cy="26" r="14" fill="#c9a58c" stroke="#7d5d49" stroke-width="2.5"/>
-        <circle cx="88" cy="26" r="14" fill="#c9a58c" stroke="#7d5d49" stroke-width="2.5"/>
-        <circle cx="32" cy="26" r="7" fill="#f3c6d4"/>
-        <circle cx="88" cy="26" r="7" fill="#f3c6d4"/>
-        <ellipse cx="60" cy="58" rx="38" ry="34" fill="#d4b39b" stroke="#7d5d49" stroke-width="2.5"/>
-        <ellipse cx="60" cy="68" rx="16" ry="12" fill="#faf3ea"/>
-        <ellipse cx="45" cy="50" rx="5.5" ry="4" fill="#fff"/>
-        <ellipse cx="75" cy="50" rx="5.5" ry="4" fill="#fff"/>
-        <circle cx="48" cy="50" r="2.6" fill="#22294a"/>
-        <circle cx="78" cy="50" r="2.6" fill="#22294a"/>
-        <line x1="38" y1="44" x2="51" y2="45" stroke="#5e4333" stroke-width="2"/>
-        <line x1="69" y1="45" x2="82" y2="44" stroke="#5e4333" stroke-width="2"/>
-        <ellipse cx="60" cy="64" rx="4.5" ry="3.2" fill="#5e4333"/>
-        <line x1="54" y1="73" x2="66" y2="72" stroke="#5e4333" stroke-width="2" stroke-linecap="round"/>
+      <svg viewBox="0 0 180 150" width="170" role="img" aria-label="A grumpy velvet-caped moon moth">
+        <defs><radialGradient id="mothGlow"><stop stop-color="#f8e6b7"/><stop offset="1" stop-color="#a7a5d9"/></radialGradient></defs>
+        <path d="M88 68 Q12 4 16 70 Q24 112 83 92 Q145 120 165 66 Q168 10 99 68Z" fill="#77729f" stroke="#d7c6ec" stroke-width="2"/>
+        <path d="M88 70 Q45 22 32 65 Q54 91 88 82 M98 70 Q137 26 151 64 Q133 93 98 82" fill="#b8afd0" opacity=".8"/>
+        <ellipse cx="92" cy="82" rx="26" ry="31" fill="#d9c7b5" stroke="#796b86" stroke-width="2"/>
+        <path d="M71 105 Q90 126 116 105 L134 143 Q93 133 51 143Z" fill="#332b4b" stroke="#c7a6bb" stroke-width="2"/>
+        <path d="M76 78 Q85 70 91 78 M99 78 Q108 70 114 78" stroke="#3b304c" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="84" cy="83" r="3" fill="#30263f"/><circle cx="106" cy="83" r="3" fill="#30263f"/>
+        <path d="M88 94 Q96 88 103 95" stroke="#8a526c" stroke-width="2" fill="none"/>
+        <path d="M84 55 Q76 34 62 32 M101 55 Q116 32 128 35" stroke="#e9d8b8" stroke-width="2" fill="none"/><circle cx="61" cy="31" r="4" fill="#ffe89c"/><circle cx="129" cy="34" r="4" fill="#ffe89c"/>
+        <path d="M14 18 L18 26 L26 29 L18 32 L14 40 L11 32 L3 29 L11 26Z" fill="#ffe89c"/>
       </svg>`;
     const sleepyMoonSvg = `
-      <svg viewBox="0 0 110 100" width="98" aria-label="Sleepy crescent moon">
-        <path d="M68 12 A36 36 0 1 0 68 88 A27 36 0 1 1 68 12 Z" fill="#c9d8ff" stroke="#9ec5ff" stroke-width="2.5"/>
-        <path d="M36 48 Q42 53 48 48" fill="none" stroke="#223468" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M40 62 Q45 59 50 62" fill="none" stroke="#223468" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="33" cy="56" r="4" fill="#f3c6d4" opacity="0.7"/>
+      <svg viewBox="0 0 180 150" width="170" role="img" aria-label="A sleepy owl holding a lantern on a crescent">
+        <path d="M30 113 Q88 149 151 105 Q123 123 90 108 Q57 95 30 113Z" fill="#e7d49e" stroke="#b48b50" stroke-width="3"/>
+        <path d="M67 89 Q48 41 70 31 Q88 18 105 34 Q126 53 111 91Z" fill="#89769d" stroke="#d9c9e9" stroke-width="2"/>
+        <path d="M66 51 L51 25 L82 39 M105 39 L131 23 L115 56" fill="#89769d" stroke="#d9c9e9" stroke-width="2"/>
+        <circle cx="79" cy="61" r="15" fill="#f3e7d5"/><circle cx="103" cy="61" r="15" fill="#f3e7d5"/>
+        <circle cx="81" cy="62" r="5" fill="#342b48"/><circle cx="101" cy="62" r="5" fill="#342b48"/>
+        <path d="M86 75 L93 83 L99 75Z" fill="#d99c57"/><path d="M76 93 Q91 104 108 93" fill="none" stroke="#493b5c" stroke-width="3"/>
+        <path d="M125 71 L142 71 L142 96 L125 96Z" fill="#f3d38c" stroke="#9c7545" stroke-width="2"/><path d="M128 70 Q133 54 139 70" fill="none" stroke="#c8a96e" stroke-width="2"/>
+        <path d="M134 77 L134 91" stroke="#fff5c9" stroke-width="3" />
+        <path d="M60 106 Q90 128 119 105" fill="none" stroke="#d5c2df" stroke-width="3"/>
       </svg>`;
     const happyStarSvg = `
-      <svg viewBox="0 0 110 100" width="98" aria-label="Happy star">
-        <polygon points="55,8 68,36 99,40 76,61 82,91 55,76 28,91 34,61 11,40 42,36" fill="#ffe89c" stroke="#f3c6d4" stroke-width="2.5" stroke-linejoin="round"/>
-        <circle cx="46" cy="49" r="3" fill="#22294a"/>
-        <circle cx="64" cy="49" r="3" fill="#22294a"/>
-        <path d="M48 59 Q55 66 62 59" fill="none" stroke="#22294a" stroke-width="2.4" stroke-linecap="round"/>
+      <svg viewBox="0 0 180 150" width="170" role="img" aria-label="A joyful celestial fox spirit showering golden stars">
+        <path d="M52 75 Q22 34 42 13 Q63 32 78 52 Q100 32 123 13 Q143 42 121 77 Q155 76 162 108 Q125 132 90 111 Q55 137 19 108 Q27 82 52 75Z" fill="#d98d75" stroke="#ffe0a2" stroke-width="2.5"/>
+        <path d="M53 72 Q32 35 43 23 Q58 43 75 58 M119 72 Q139 35 123 23 Q111 44 96 58" fill="#f4c18e"/>
+        <ellipse cx="89" cy="87" rx="39" ry="31" fill="#f6d5bd" stroke="#a75e67" stroke-width="2"/>
+        <path d="M70 84 Q80 75 86 84 M96 84 Q105 75 112 84" stroke="#4b3554" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M86 98 Q92 106 99 98" fill="none" stroke="#a75e67" stroke-width="2.5"/>
+        <circle cx="67" cy="96" r="5" fill="#e9a1a7"/><circle cx="114" cy="96" r="5" fill="#e9a1a7"/>
+        <g fill="#ffe89c"><path d="M17 24 L21 35 L32 39 L21 43 L17 54 L13 43 L2 39 L13 35Z"/><path d="M151 25 L155 35 L165 39 L155 43 L151 53 L147 43 L137 39 L147 35Z"/><path d="M145 91 L148 99 L157 102 L148 105 L145 114 L142 105 L133 102 L142 99Z"/><circle cx="29" cy="75" r="3"/><circle cx="137" cy="12" r="3"/><circle cx="25" cy="120" r="2.5"/></g>
       </svg>`;
-
     const noStage = document.getElementById("noStage");
     const noArt = document.getElementById("noArt");
     const noCaption = document.getElementById("noCaption");
@@ -593,14 +654,29 @@
 
     /* ---------- polaroids (no fallback: a bad path should be obvious) ---------- */
     const polaroids = [
-      { src: "polaroid1.png", cls: "frame-moon", caption: "moonlight & clouds" },
-      { src: "polaroid2.jpg", cls: "frame-collage", caption: "glass, flame & eyes" },
-      { src: "polaroid3.jpg", cls: "frame-note", caption: "Ln." }
+      { files: ["polaroid1.png","polaroid1.PNG","polaroid1.jpg","polaroid1.JPG","polaroid1.jpeg","%20polaroid1.png","%20polaroid1.PNG","%20polaroid1.jpg","%20polaroid1.JPG"], cls: "frame-moon", caption: "moonlight & clouds" },
+      { files: ["polaroid2.jpg","polaroid2.JPG","polaroid2.jpeg","polaroid2.png","polaroid2.PNG","%20polaroid2.jpg","%20polaroid2.JPG","%20polaroid2.jpeg","%20polaroid2.png"], cls: "frame-collage", caption: "glass, flame & eyes" },
+      { files: ["polaroid3.jpg","polaroid3.JPG","polaroid3.jpeg","polaroid3.png","polaroid3.PNG","%20polaroid3.jpg","%20polaroid3.JPG","%20polaroid3.jpeg","%20polaroid3.png"], cls: "frame-note", caption: "Ln." }
     ];
     let pIndex = 0;
     function renderPolaroid() {
-      const item = polaroids[pIndex];
-      document.getElementById("polaroidWindow").innerHTML = `<img src="${item.src}" alt="${item.caption}" class="${item.cls}" />`;
+      const item = polaroids[pIndex], win = document.getElementById("polaroidWindow");
+      win.innerHTML = "";
+      const img = document.createElement("img");
+      img.alt = item.caption; img.className = item.cls;
+      let attempt = 0;
+      const tryNext = () => {
+        if (attempt >= item.files.length) {
+          const fail = document.createElement("p");
+          fail.className = "image-failure";
+          fail.textContent = "Unable to load: " + item.files[0];
+          win.replaceChildren(fail); return;
+        }
+        img.src = item.files[attempt++];
+      };
+      img.onerror = tryNext;
+      img.onload = () => { img.onerror = null; };
+      win.appendChild(img); tryNext();
       document.getElementById("polaroidCaption").textContent = item.caption;
       document.getElementById("polaroidCount").textContent = `${pIndex + 1} / ${polaroids.length}`;
     }
@@ -622,11 +698,109 @@
     const songFrame = document.getElementById("songFrame");
     const EMBED_SRC = "https://www.tiktok.com/embed/v2/7516346580711116053";
     const PLAYER_SRC = "https://www.tiktok.com/player/v1/7516346580711116053";
-    let usingEmbed = true;
+    let usingEmbed = false;
     document.getElementById("switchPlayerBtn").addEventListener("click", () => {
       usingEmbed = !usingEmbed;
-      songFrame.src = usingEmbed ? EMBED_SRC : PLAYER_SRC;
+      songFrame.src = usingEmbed ? EMBED_SRC : PLAYER_SRC + "?controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=0&timestamp=0&loop=1&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0";
+      document.getElementById("switchPlayerBtn").textContent = usingEmbed ? "Use minimal player" : "Switch to alternate player";
     });
+
+
+    /* ---------- guided birthday cake ritual ---------- */
+    (function guidedCake() {
+      const stage = document.getElementById("cakeStage");
+      const steps = [...document.querySelectorAll(".ritual-step")];
+      const progress = [...document.querySelectorAll("#cakeProgress span")];
+      const sub = document.getElementById("cakeStepSub");
+      const captions = ["choose her flavour","place nineteen candles","add the finishing details","make a wish","eat & replay"];
+      let step = 0, candlesPlaced = 0, bites = 0, extinguished = false;
+      const candleGroups = ["candlesBottom","candlesTop"];
+      function setStep(n) {
+        step = Math.max(0,Math.min(4,n));
+        steps.forEach((el,i)=>el.classList.toggle("active",i===step));
+        progress.forEach((el,i)=>{el.classList.toggle("active",i===step);el.classList.toggle("done",i<step)});
+        sub.textContent = `Step ${step+1} of 5 · ${captions[step]}`;
+      }
+      document.querySelectorAll("[data-next]").forEach(b=>b.addEventListener("click",()=>setStep(+b.dataset.next)));
+      const flavourMap = {
+        vanilla:["#e7d8bd","#fff6e9","#f0dfc8","#f4e7d7"],
+        rose:["#d98fa7","#f7dce5","#c87591","#f2c2d1"],
+        cocoa:["#5c3a45","#b98a9c","#3b2637","#d4b0b9"],
+        lavender:["#b5a2d8","#f1e7ff","#9380bf","#e1d4ef"]
+      };
+      document.querySelectorAll("[data-flavour]").forEach(b=>b.addEventListener("click",()=>{
+        document.querySelectorAll("[data-flavour]").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");
+        const c=flavourMap[b.dataset.flavour], bottom=document.querySelector("#tierBottom path"), top=document.querySelector("#tierTop path"), topcap=document.querySelector("#tierTop ellipse");
+        if(bottom)bottom.setAttribute("fill",c[0]);if(top)top.setAttribute("fill",c[1]);if(topcap)topcap.setAttribute("fill",c[3]);
+        document.querySelector("#tierBottom ellipse")?.setAttribute("fill",c[2]);
+      }));
+      function placeCandles() {
+        const groups = candleGroups.map(id=>document.getElementById(id));
+        groups.forEach(g=>{g.style.opacity="1";g.querySelectorAll("rect").forEach(r=>r.style.opacity="1")});
+        document.getElementById("cakeBaseSvg").classList.remove("out");
+        candlesPlaced=19;document.getElementById("candleCounter").textContent="19 / 19 candles placed ✦";
+      }
+      document.getElementById("placeAllCandles").addEventListener("click",placeCandles);
+      document.querySelectorAll("[data-decor]").forEach(b=>b.addEventListener("click",()=>{
+        document.querySelectorAll("[data-decor]").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");
+        const decor=b.dataset.decor, svg=document.getElementById("cakeBaseSvg");
+        document.getElementById("swagsTop").style.opacity=decor==="pearls"?"1":".45";
+        document.getElementById("pearlsTop").style.opacity=decor==="pearls"?"1":".45";
+        const palette={berries:"#bd536a",macarons:"#f1b6cc",gold:"#e8c66d",moon:"#ffe89c",pearls:"#fffaf2"};
+        svg.style.setProperty("--finish",palette[decor]||"#fffaf2");
+        svg.querySelectorAll("#fxLayer circle").forEach(x=>x.remove());
+        for(let i=0;i<7;i++) mk("circle",{cx:120+i*16,cy:171+(i%2)*4,r:3.2,fill:palette[decor]||"#fffaf2",stroke:"#b8963e","stroke-width":.6},document.getElementById("fxLayer"));
+      }));
+      document.getElementById("ritualBlowBtn").addEventListener("click",()=>{
+        document.getElementById("cakeBaseSvg").classList.add("out");extinguished=true;setStep(4);
+        document.getElementById("eatCopy").textContent="Your wish is on its way. Tap the cake four times for four little slices.";
+      });
+      stage.addEventListener("click",e=>{
+        if(step!==4||!extinguished||bites>=4)return;
+        bites++;document.getElementById("biteCounter").textContent=`${bites} / 4 little slices`;
+        for(let i=0;i<7;i++){const sp=document.createElement("span");sp.className="cake-crumb";sp.textContent="✦";sp.style.left=(35+Math.random()*40)+"%";sp.style.top=(35+Math.random()*35)+"%";sp.style.setProperty("--dx",(Math.random()*70-35)+"px");stage.appendChild(sp);setTimeout(()=>sp.remove(),900)}
+        if(bites===4){document.getElementById("eatCopy").textContent="The plate is empty; the sweetest part was sharing it. Happy birthday, Lyna. ✧";document.getElementById("cakeBaseSvg").style.opacity=".12";}
+      });
+      document.getElementById("bakeAgainBtn").addEventListener("click",()=>{
+        bites=0;extinguished=false;candlesPlaced=0;document.getElementById("cakeBaseSvg").style.opacity="1";
+        document.getElementById("cakeBaseSvg").classList.remove("out");
+        document.getElementById("candlesBottom").style.opacity="0";document.getElementById("candlesTop").style.opacity="0";
+        document.getElementById("biteCounter").textContent="0 / 4 little slices";
+        document.getElementById("candleCounter").textContent="0 / 19 candles placed";
+        document.querySelectorAll("[data-flavour],[data-decor]").forEach(x=>x.classList.remove("selected"));
+        document.querySelector("#tierBottom path")?.setAttribute("fill","url(#gPeri)");
+        document.querySelector("#tierTop path")?.setAttribute("fill","url(#gCream)");
+        document.getElementById("swagsTop").style.opacity="1";document.getElementById("pearlsTop").style.opacity="1";
+        setStep(0);
+      });
+      setStep(0);
+    })();
+
+    /* ---------- curated bouquet arrangements ---------- */
+    (function bouquetPresets(){
+      const items=document.getElementById("bouquetItems");
+      const sets={
+        romantic:[["Garden rose",.31,.38,-18],["Garden rose",.68,.37,18],["Baby's breath",.5,.25,0],["Eucalyptus branch",.2,.48,-30],["Eucalyptus branch",.8,.48,30],["Lavender sprig",.42,.3,-9]],
+        moon:[["Blue hydrangea",.3,.34,-18],["Blue hydrangea",.68,.34,18],["Lavender sprig",.5,.22,0],["Eucalyptus branch",.22,.48,-28],["Baby's breath",.78,.42,24],["Moon charm",.52,.17,0]],
+        wild:[["Tulip",.28,.34,-22],["Garden rose",.5,.28,0],["Daisy",.72,.35,22],["Lavender sprig",.38,.22,-10],["Baby's breath",.63,.24,12],["Eucalyptus branch",.2,.48,-28]]
+      };
+      function applySet(name){
+        items.innerHTML="";
+        const stage=document.getElementById("bouquetStage"),r=stage.getBoundingClientRect();
+        sets[name].forEach(([n,x,y,rot])=>{
+          const item=bouquetStems.find(s=>s.name===n);if(!item)return;
+          const el=document.createElement("div");el.className="placed-item";
+          el.innerHTML=item.svg;el.style.left=(r.width*x)+"px";el.style.top=(r.height*y)+"px";el.style.width="78px";el.style.height="130px";
+          el.style.transform=`translate(-50%,-50%) rotate(${rot}deg)`;el.style.pointerEvents="none";items.appendChild(el);
+        });
+      }
+      document.getElementById("bouquetRomantic").addEventListener("click",()=>applySet("romantic"));
+      document.getElementById("bouquetMoonlit").addEventListener("click",()=>applySet("moon"));
+      document.getElementById("bouquetWild").addEventListener("click",()=>applySet("wild"));
+      document.querySelector('[data-clear="bouquetStage"]').addEventListener("click",()=>items.innerHTML="");
+    })();
+
+    document.getElementById("waxSeal").addEventListener("click",e=>e.currentTarget.classList.add("cracked"));
 
     /* ---------- dust motes + shooting stars ---------- */
     (function () {
@@ -798,10 +972,10 @@
       pearls($("pearlsTop"), 170, 166, 70, 11, 18, 2.2, -1.4);
       pearls($("pearlsTop"), 170, 118, 70, 11, 20, 1.5, .8);
 
-      // 19 candles: 11 across the front of the lower tier + 8 ringing the upper tier
+      // 19 candles arranged as two clean ellipses on the upper tier: 12 outer + 7 inner
       const list = [];
-      for (let i = 0; i < 11; i++) { const t = (i / 10) * Math.PI; list.push({ x: 170 + 92 * Math.cos(t), y: 178 + 12 * Math.sin(t), g: "candlesBottom" }); }
-      for (let i = 0; i < 8; i++) { const t = (i / 8) * Math.PI * 2; list.push({ x: 170 + 52 * Math.cos(t), y: 118 + 7 * Math.sin(t), g: "candlesTop" }); }
+      for (let i = 0; i < 12; i++) { const t = (i / 12) * Math.PI * 2; list.push({ x: 170 + 57 * Math.cos(t), y: 118 + 8.5 * Math.sin(t), g: "candlesTop" }); }
+      for (let i = 0; i < 7; i++) { const t = (i / 7) * Math.PI * 2; list.push({ x: 170 + 32 * Math.cos(t), y: 118 + 4.5 * Math.sin(t), g: "candlesTop" }); }
       list.sort((a, b) => a.y - b.y);
       window.cakeCandles = list;
       list.forEach((c, i) => {
